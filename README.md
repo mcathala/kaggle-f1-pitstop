@@ -9,7 +9,7 @@ Competition: <https://www.kaggle.com/competitions/playground-series-s6e5>
 **gradient-boosted trees** (XGBoost, CatBoost) filling the residual — the whole pipeline trained on a laptop
 (M1 Pro · 16 GB), no paid cloud.
 
-> **📊 Full visual case study → [`case-study.html`](https://mcathala.github.io/kaggle-f1-pitstop/case-study.html)** (click to open) · plain-text
+> **📊 Full visual case study → [f1-kaggle-case-study.vercel.app](https://f1-kaggle-case-study.vercel.app)** (click to open) · plain-text
 > companion: [`case-study.md`](case-study.md).
 
 ## Result
@@ -37,7 +37,7 @@ Start with the case study, then go as deep as you like:
 
 | Doc | What's in it |
 |---|---|
-| [`case-study.html`](case-study.html) · [`case-study.md`](case-study.md) | The full story, baseline → final, with the reasoning behind every step |
+| [f1-kaggle-case-study.vercel.app](https://f1-kaggle-case-study.vercel.app) · [`case-study.md`](case-study.md) | The full story, baseline → final, with the reasoning behind every step |
 | [`REPRODUCE.md`](REPRODUCE.md) | Exact lineage + commands to rebuild the two final submissions |
 | [`experiments/README.md`](experiments/README.md) | The 88-experiment log — one write-up per hypothesis — plus the leaderboard |
 | [`docs/eda.md`](docs/eda.md) | Exploratory analysis: target structure, the synthetic-noise finding, the split |
@@ -59,7 +59,7 @@ noise forces every good model onto the same ordering.
 ## Repo map
 
 ```
-case-study.html         Visual case study (single page, no build step)
+case-study.html         Visual case study (single page, no build step) — hosted at f1-kaggle-case-study.vercel.app
 case-study.md           Plain-text companion to the case study
 REPRODUCE.md            Exact lineage + commands for the two final submissions
 reproduce.sh            Rebuild both submissions end-to-end
@@ -69,7 +69,7 @@ experiments/            88 experiment write-ups (one per hypothesis) + leaderboa
 docs/                   EDA, feature notes, plateau & OOF→LB transfer analysis
 notebooks/              EDA notebook (eda.ipynb)
 gpu-kernels/            Kaggle GPU kernels (1 feeds the final blend)
-scripts/                Data fetch + leaderboard plot
+scripts/                Data fetch + leaderboard plot + case-study site assembly (build_site.sh)
 data/                   Committed reproduction inputs (raw sets + unregenerable GPU / pseudo-label prereqs)
 ```
 
