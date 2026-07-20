@@ -1606,7 +1606,7 @@
         <div class="panel">
           <p class="ptitle">How the model is built — and where the weight goes</p>
           <svg id="pipeline-svg" viewBox="0 0 880 200" role="img"
-            aria-label="Flow: 439,140 raw laps to about 49 lean diffFE features, into a weighted blend shown as a proportioned bar of 7 self-trained bases grouped by family (RealMLP 67%, split 31.5/29.3/5.8 with one base on a free Kaggle GPU; XGBoost 26%, split 24.2/2.0; CatBoost 7%, split 3.6/3.5), into one submission scoring 0.95427 private."></svg>
+            aria-label="Flow: 439,140 raw laps to about 49 lean diffFE features, into a weighted blend shown as a proportioned bar of 7 self-trained bases from 3 families (RealMLP ×3 at 67%, split 31.5/29.3/5.8 with one base on a free Kaggle GPU; XGBoost ×2 at 26%, split 24.2/2.0; CatBoost ×2 at 7%, split 3.6/3.5), into one submission scoring 0.95427 private."></svg>
           <p class="cap" style="margin:12px 0 0">weights set by <b>coordinate descent on the 5-fold <span class="gl"
                 data-gl="oof">out-of-fold
                 predictions</span></b>, then frozen — the only honest surface while the test labels stay hidden. the
@@ -1677,7 +1677,7 @@
         <div class="panel reveal">
           <p class="ptitle">Scale — my 7 models vs the board's 186–218</p>
           <svg id="patterns-svg" viewBox="0 0 880 210" role="img"
-            aria-label="Scale contrast. Top lane: my blend, 7 model dots sized by weight, the largest a RealMLP. Bottom lane: the top of the board, a dense swarm of roughly 200 dots standing for the 186 to 218 models they stacked. Right-side verdict: 27 to 31 times more models for plus 0.0008 AUC, landing in the same band."></svg>
+            aria-label="Scale contrast. Top lane: my blend, 7 model dots sized by weight and clustered into 3 labeled families — RealMLP ×3, XGBoost ×2, CatBoost ×2 — the largest a RealMLP. Bottom lane: the top of the board, a dense swarm of roughly 200 dots standing for the 186 to 218 models they stacked. Right-side verdict: 27 to 31 times more models for plus 0.0008 AUC, landing in the same band."></svg>
         </div>
 
         <div class="pgrid" style="margin-top:22px">
@@ -2368,7 +2368,10 @@
         // weight bar = the blend stage
         const bx = 288, bw = 388, barY = cy - 22, barH = 44;
         // family legend — color-coded, evenly spaced above the bar (avoids label collisions on the narrow families)
-        const legItems = blendFam.map(function (f) { return { t: f.fam + " " + Math.round(f.total * 100) + "%", c: f.color }; });
+        const legItems = blendFam.map(function (f) {
+          const n = blendBases.filter(function (b) { return b.fam === f.fam; }).length;
+          return { t: f.fam + " ×" + n + " · " + Math.round(f.total * 100) + "%", c: f.color };
+        });
         const itemW = legItems.map(function (it) { return 20 + it.t.length * 6.6; });
         const lgap = 22, legTot = itemW.reduce(function (a, b) { return a + b; }, 0) + lgap * (legItems.length - 1);
         let lx = bx + (bw - legTot) / 2;
@@ -2391,7 +2394,7 @@
           if (b.gpu) add(txt(x0 + w / 2, barY + barH + 14, "▲ GPU", C.green, 8.5, "middle"), 3);
           cum += b.w;
         });
-        add(txt(bx + bw / 2, barY + barH + 28, "weighted blend — 7 self-trained bases", C.muted, 9.5, "middle"), 3);
+        add(txt(bx + bw / 2, barY + barH + 28, "weighted blend — 3 families · 7 self-trained bases", C.muted, 9.5, "middle"), 3);
         // flow out
         arrow(bx + bw + 2, cy, bx + bw + 28, cy, 4);
         box(bx + bw + 30, cy - 26, 120, 52, "1 submission", "0.95427 private", C.green, 4);
@@ -2566,15 +2569,20 @@
           const t = txt(20, y, big, C.fg, 13, "start"); t.setAttribute('font-weight', '700'); svg.appendChild(t);
           svg.appendChild(txt(20, y + 16, sub, C.muted, 10.5, "start"));
         }
-        laneLabel(58, "MY BLEND", "7 models · ~3h each to train");
+        laneLabel(58, "MY BLEND", "7 models · 3 families");
+        svg.appendChild(txt(20, 87, "~3h each to train", C.muted, 10.5, "start"));
         laneLabel(150, "TOP OF THE BOARD", "186–218 models · stacked");
         svg.appendChild(el("line", { x1: x0, y1: 92, x2: x1, y2: 92, stroke: C.line, "stroke-width": 1 }));
         svg.appendChild(el("line", { x1: x0, y1: 188, x2: x1, y2: 188, stroke: C.line, "stroke-width": 1 }));
-        // my 7 dots, sized by blend weight (RealMLP family two-thirds)
-        const ours = [["RealMLP", 10], ["RealMLP", 9], ["RealMLP", 6], ["XGBoost", 9], ["XGBoost", 5], ["CatBoost", 6], ["CatBoost", 5]];
-        const stepU = (x1 - x0) / (ours.length - 1);
-        ours.forEach((d, i) => {
-          svg.appendChild(el("circle", { cx: x0 + i * stepU, cy: 70, r: d[1], fill: famCol[d[0]], opacity: .92, stroke: C.bg, "stroke-width": 1.5 }));
+        // my 7 dots, sized by blend weight and clustered by family (3 + 2 + 2)
+        const ours = [{ fam: "RealMLP", dots: [10, 9, 6] }, { fam: "XGBoost", dots: [9, 5] }, { fam: "CatBoost", dots: [6, 5] }];
+        const intra = 44, gStart = { RealMLP: x0, XGBoost: (x0 + x1) / 2 - intra / 2, CatBoost: x1 - intra };
+        ours.forEach(g => {
+          g.dots.forEach((r, i) => {
+            svg.appendChild(el("circle", { cx: gStart[g.fam] + i * intra, cy: 66, r: r, fill: famCol[g.fam], opacity: .92, stroke: C.bg, "stroke-width": 1.5 }));
+          });
+          const famX = gStart[g.fam] + (g.dots.length - 1) * intra / 2;
+          svg.appendChild(txt(famX, 87, g.fam + " ×" + g.dots.length, famCol[g.fam], 9, "middle"));
         });
         // the field's swarm — deterministic grid, ~200 dots
         const cols = 42, rows = 5, sx = (x1 - x0) / (cols - 1);
