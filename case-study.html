@@ -1909,12 +1909,17 @@
           stroke: C.red, "stroke-width": 1, "stroke-dasharray": "6 5", opacity: .55
         }));
         if (!opts.mini) {
-          svg.appendChild(txt(W - mr, Y(CEIL_HI) - 6, "SHARED CEILING", C.red, 10, "end"));
+          svg.appendChild(txt(ml + pw / 2, Y(CEIL_HI) - 6, "SHARED CEILING", C.red, 10, "middle"));
           // y grid
           [0.942, 0.945, 0.948, 0.951, 0.954].forEach(gv => {
             svg.appendChild(el("line", { x1: ml, y1: Y(gv), x2: W - mr, y2: Y(gv), stroke: C.grid }));
             svg.appendChild(txt(ml - 8, Y(gv) + 4, gv.toFixed(3), C.muted, 11, "end"));
           });
+          // axis units
+          svg.appendChild(txt(ml - 8, mt - 10, "LEADERBOARD AUC", C.muted, 10, "start"));
+          svg.appendChild(txt(X(0), H - 10, "baseline", C.muted, 10, "middle"));
+          svg.appendChild(txt(ml + pw / 2, H - 10, "milestone submissions, in order →", C.muted, 10, "middle"));
+          svg.appendChild(txt(X(n), H - 10, "final", C.muted, 10, "middle"));
         }
         // path data over public points
         let d = "";
