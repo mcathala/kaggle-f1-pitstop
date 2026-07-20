@@ -1404,8 +1404,7 @@
           </div>
         </div>
 
-        <p class="newhere">New to Kaggle or ML? Read the <a href="case-study.md">plain-language walkthrough →</a>
-          &nbsp;·&nbsp; hover any <span class="gl" data-gl="auc">dotted term</span> for a plain definition.</p>
+        <p class="newhere">Hover any <span class="gl" data-gl="auc">dotted term</span> for a plain definition.</p>
         <div class="scrolldown">scroll to follow the climb — every chart below is live<span class="chev">⌄</span></div>
       </div>
     </section>
@@ -1782,21 +1781,18 @@
         <svg id="dedup-svg" viewBox="0 0 880 168" role="img"
           aria-label="Public-leaderboard score density from the top 50% (0.94797) to the public leader (0.95497). A long low tail rises to a single towering spike at 0.95454, where 260 teams share one identical score from a copied notebook; my 0.95402 and the top-50% line are marked."></svg>
       </div>
-      <p class="fn-lead">Where I land depends on how you count — and a wall of identical, copied scores sits just
+      <p class="fn-lead">Where I land depends on how you count. A wall of identical, copied scores sits just
         above me.</p>
       <ul class="fn-text">
         <li><b>Final rank 521&#8202;/&#8202;3,023 — top 17%</b>, on the private leaderboard — the 80% of the test set
           that sets the official result. The spike below is the public board, the 20% slice everyone could see during
           the contest.</li>
-        <li>The score just above me is shared by <b class="redt">260 teams</b> at the <i>identical</i> value 0.95454.
+        <li>The score just above me is shared by <b class="redt">260 teams</b> at the <i>identical</i> value 0.95454
+          — all 260 ran <b>one public notebook, submitted unchanged</b>.
           <ul>
             <li>Independent models never tie to five decimals.</li>
-          </ul>
-        </li>
-        <li>That bloc is <b>one public notebook, run and submitted unchanged</b>.
-          <ul>
-            <li>It trains no model — it just rank-blends other people's public submission CSVs into a fixed output, so
-              anyone who runs it submits the same 0.95454.</li>
+            <li>That notebook trains no model — it just rank-blends other people's public submission CSVs into a fixed
+              output, so anyone who runs it submits the same 0.95454.</li>
           </ul>
         </li>
         <li>Collapse it to a single entry and I sit <b>~270th of ~2,760 — top&nbsp;~10%</b>.</li>
